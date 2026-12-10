@@ -73,7 +73,17 @@ html, body { margin: 0; height: 100%; background: #0b0b0b; overflow: hidden; }
 /* 左上角回到首页 */
 .home {
   position: fixed; top: 18px; left: 20px; z-index: 10;
-  font: 13px "IBM Plex Mono", ui-monospace, monospace;
+  font: 44px "IBM Plex Mono", ui-monospace, monospace;
   color: #2e2a27; text-decoration: none;
 }
 .missing { color: #ddd; position: absolute; top: 45%; width: 100%; text-align: center; font-family: ui-monospace, monospace; }
+
+/* ---------- 返回箭头：换成手写的（assets/back.png）---------- */
+.home {
+  font-size: 0 !important; color: transparent !important;   /* 原来的 ← 藏起来 */
+  display: block; width: 64px; height: 32px;                 /* ← 手写箭头的大小（宽、高一起改，大约 2:1） */
+  background: url("../assets/back.png") no-repeat left center / contain;
+  mix-blend-mode: difference;                                /* 黑底上是浅色，白纸上是深色 */
+  opacity: .85; transition: opacity .2s;
+}
+.home:hover { opacity: 1; }
