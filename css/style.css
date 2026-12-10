@@ -1,0 +1,28 @@
+:root {
+  --paper: #ffffff;
+  --ink: #ebeb59;
+  --muted: #7c7b76;
+  --line: #c9c7bf;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; color: var(--ink); font-family: "EB Garamond", Georgia, serif; }
+body { background: var(--paper) url("../assets/hand/background.jpg") center / cover fixed; }
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* .wrap { max-width: 980px; margin: 0 auto; padding: 40px 28px 100px; }
+header { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 14px; } */
+
+.entry { margin: 70px 0 60px; }
+.entry .date { margin: 0 0 18px; }
+.hand { cursor: pointer; width: 35%; margin-left: auto;mix-blend-mode: multiply;  }
+
+/* footer { border-top: 1px solid var(--line); padding-top: 18px; } */
+button { font: 12px "IBM Plex Mono", monospace; background: none; color: var(--ink); border: 1px solid var(--line); padding: 7px 12px; cursor: pointer; }
+button:hover { background: var(--ink); color: var(--paper); }
+.corner-video {
+  position: fixed;   /* 固定在窗口上，滚动时不动 */
+  left: 64px;        /* 离左边 24 像素 */
+  bottom: 64px;      /* 离底部 24 像素 */
+  width: 1020px;      /* 视频宽度，高度会按比例自动算 */
+  mix-blend-mode: color-burn; /* 叠加模式 */
+}

@@ -1,0 +1,70 @@
+/* ---------- wondering：一张纸（四周留一点黑边），一直从右往左折，越折越卡 ---------- */
+html, body { margin: 0; height: 100%; background: #0b0b0b; overflow: hidden; }
+#desk { position: fixed; perspective: 2400px; }   /* 位置和大小由 wondering.js 定（四周留黑边） */
+
+.paper, .flap .face, .paper .cover {
+  background: #f4f2ec url("../assets/paper-flat3.jpg") 0 0 / var(--pw) var(--ph);   /* ← 平整的白纸 */
+}
+.paper { position: absolute; left: 0; top: 0; height: var(--ph); overflow: hidden; }
+/* 纸的正面（纹理、折痕、写好的字都在这张画布上） */
+.paper canvas.page { position: absolute; left: 0; top: 0; width: var(--pw); height: var(--ph); }
+/* 正在写的字，写完就印到画布上 */
+.paper .live { position: absolute; left: 0; top: 0; width: var(--pw); height: var(--ph); }
+.paper .live .box { position: absolute; }
+.paper .live .hand { mix-blend-mode: multiply; }
+/* 折起来以后，朝上的是纸背：一张空白的纸盖在上面 */
+.paper .cover { position: absolute; left: 0; top: 0; width: var(--pw); height: var(--ph); display: none; }
+.paper .cover canvas { position: absolute; left: 0; top: 0; width: var(--pw); height: var(--ph); }
+.paper.covered .cover { display: block; }
+
+.flap {
+  position: absolute; top: 0; height: var(--ph);
+  transform-origin: left center; transform-style: preserve-3d;
+}
+.flap .face { position: absolute; inset: 0; backface-visibility: hidden; overflow: hidden; }
+.flap .face canvas, .flap .back canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.flap .back { transform: rotateY(180deg); background-position: center; }
+
+/* 最后一句：屏幕右边，荧光笔划过的一道 */
+.last-note { position: fixed; z-index: 8; pointer-events: none;
+  filter: invert(1); mix-blend-mode: difference;   /* 写的时候：在白纸上是黑字，在黑桌面上是白字 */
+}
+.last-note.on { filter: none; mix-blend-mode: normal; isolation: isolate; }   /* 荧光笔划过的时候换回普通的墨 */
+.last-note .marker {
+  position: absolute; inset: 8% 0 8% 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.03), transparent 25%, transparent 75%, rgba(0,0,0,.07)),
+    var(--marker);
+  border-radius: 6px 14px 9px 16px / 14px 6px 16px 8px;   /* 荧光笔头留下的不整齐的边 */
+  transform: rotate(-1.2deg) skewX(-6deg);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.1s cubic-bezier(.4, 0, .2, 1);
+  box-shadow: 0 0 22px rgba(222, 255, 64, .25);
+}
+.last-note.on .marker { clip-path: inset(0 0 0 0); }
+.last-note .hand { mix-blend-mode: multiply; }
+
+.home {
+  position: fixed; top: 18px; left: 20px; z-index: 10;
+  font: 13px ui-monospace, monospace; color: #8a8580; text-decoration: none;
+}
+/* ---------- 速度条：右边一根细细的竖线，上面是倍速 ---------- */
+.speed {
+  position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 20;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font: 11px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .04em;
+  color: #fff; mix-blend-mode: difference;       /* 在黑色桌面和白纸上都看得见 */
+  user-select: none;
+}
+.speed .track {
+  position: relative; width: 22px; height: 160px; cursor: ns-resize; touch-action: none;
+}
+.speed .track::before {                            /* 竖线 */
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.35);
+}
+.speed .fill { position: absolute; left: calc(50% - .5px); bottom: 0; width: 1px; background: #fff; }
+.speed .knob {
+  position: absolute; left: 50%; width: 9px; height: 9px; margin: 0 0 -4.5px -4.5px;
+  border-radius: 50%; background: #fff;
+}
+.speed .hint { opacity: .45; font-size: 9px; writing-mode: vertical-rl; }

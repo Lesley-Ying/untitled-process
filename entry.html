@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>untitled (process)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/entry.css">
+</head>
+<body>
+<a class="home" href="index.html">←</a>
+<main id="paper"></main>
+
+  <!-- 词条内容：每个 template 是一张纸。data-entry 是名字，data-title 是标题，data-split 是这张纸会自己裂出哪些词条（用逗号隔开，按顺序） -->
+  <template data-entry="i" data-title="I'm" data-split="senses">
+    <p>In Shanghai I might not have noticed him at all. In Berlin I seem to have more <a data-to="senses">idle senses</a>.</p>
+  </template>
+  <template data-entry="always" data-title="always" data-split="present">
+    <p>My brain is always a little behind, or too far ahead. The <a data-to="present">present</a> keeps going missing.</p>
+  </template>
+  <template data-entry="wondering" data-title="wondering" data-split="i">
+    <div class="hand" data-hand="assets/hand/entry01"></div>
+    <p><a data-to="i">who is wondering?</a></p>
+  </template>
+  <template data-entry="takes" data-title="what it takes" data-split="present,piece">
+    <p>Patience. A dancer circling a pillar for twenty seconds that felt endless. <a data-to="present">present</a> · <a data-to="piece">no result</a></p>
+  </template>
+  <template data-entry="create" data-title="to create" data-split="art">
+    <p>I sometimes create beautiful things. Sometimes is a frequency. <a data-to="art">beautiful</a></p>
+  </template>
+  <template data-entry="art" data-title="an art piece" data-split="piece">
+    <p>A sheet of white paper, folded twice, photographed four times. It looked different every time. <a data-to="piece">piece</a> · <a data-to="senses">delicate</a></p>
+  </template>
+  <template data-entry="senses" data-title="idle senses" data-split="always">
+    <p>Berlin gave me back my senses. My brain moves less, or maybe just more directly. <a data-to="always">always</a></p>
+  </template>
+  <template data-entry="present" data-title="present" data-split="takes">
+    <p>When I write these moments down, they gain the vitality of the present. <a data-to="takes">what it takes</a></p>
+  </template>
+  <template data-entry="piece" data-title="piece">
+    <p>A truck drives toward a mouse, from every angle. The video ends before it arrives. No result.</p>
+  </template>
+
+<script src="js/handwriting.js"></script>
+<script src="js/entry.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* ---------- am：黑色的桌面，一张一张纸落下来、被风吹走 ---------- */
+:root { --appear: 1400ms; --blow: 2600ms; }      /* 速度条会改这两个 */
+html, body { margin: 0; height: 100%; background: #0b0b0b; overflow: hidden; }
+#desk { position: fixed; inset: 0; perspective: 1800px; }
+
+.sheet {
+  position: absolute;
+  background: #f4f2ec url("../assets/paper-flat.jpg") center / 1400px auto;   /* ← 平整的白纸 */
+  box-shadow: 0 2px 4px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.45);
+  transform: rotate(var(--tilt));
+  transform-origin: 30% 20%;
+  transition: transform var(--appear) cubic-bezier(.2, .7, .3, 1), opacity var(--appear) ease;
+}
+.sheet .hand { mix-blend-mode: multiply; }
+
+/* 出现：从稍微高一点、大一点的地方轻轻落到桌上 */
+.sheet.arriving {
+  opacity: 0;
+  transform: translateY(-24px) scale(1.04) rotate(calc(var(--tilt) - 3deg));
+}
+
+/* 被风吹走：先被掀起一角，然后一边转一边飘出屏幕 */
+.sheet.blown {
+  transition: transform var(--blow) cubic-bezier(.55, 0, .7, .4), opacity var(--blow) ease-in;
+  animation: lift var(--blow) ease-in forwards;
+}
+@keyframes lift {
+  0%   { transform: rotate(var(--tilt)); }
+  12%  { transform: rotate(var(--tilt)) rotateX(14deg) rotateY(calc(var(--lift) * .3)); }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(calc(var(--tilt) + var(--spin))) rotateX(35deg) rotateY(var(--lift)); }
+}
+
+.home {
+  position: fixed; top: 18px; left: 20px; z-index: 10;
+  font: 13px ui-monospace, monospace; color: #8a8580; text-decoration: none;
+}
+/* ---------- 速度条：右边一根细细的竖线，上面是倍速 ---------- */
+.speed {
+  position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 20;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font: 11px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .04em;
+  color: #fff; mix-blend-mode: difference;       /* 在黑色桌面和白纸上都看得见 */
+  user-select: none;
+}
+.speed .track {
+  position: relative; width: 22px; height: 160px; cursor: ns-resize; touch-action: none;
+}
+.speed .track::before {                            /* 竖线 */
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.35);
+}
+.speed .fill { position: absolute; left: calc(50% - .5px); bottom: 0; width: 1px; background: #fff; }
+.speed .knob {
+  position: absolute; left: 50%; width: 9px; height: 9px; margin: 0 0 -4.5px -4.5px;
+  border-radius: 50%; background: #fff;
+}
+.speed .hint { opacity: .45; font-size: 9px; writing-mode: vertical-rl; }

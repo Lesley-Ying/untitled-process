@@ -1,0 +1,79 @@
+/* ---------- 词条页：黑色的桌面上，一整张纸 ---------- */
+:root { --fold: 1.1s; }                           /* 翻折一次多久，要和 entry.js 里的 fold 一致 */
+html, body { margin: 0; height: 100%; background: #0b0b0b; overflow: hidden; }
+
+#paper {
+  position: fixed; inset: 0;
+  perspective: 2600px;                            /* 3D 的透视感，数字越小翻起来越夸张 */
+}
+
+.piece {
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform var(--fold) cubic-bezier(.6, 0, .3, 1);
+}
+.piece .face {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #f4f2ec url("../assets/hand/whitepaper.jpg") no-repeat;   /* ← 平整、没有折痕的白纸 */
+  background-size: 100vw 100vh;
+}
+.piece .back {
+  filter: brightness(.84);                        /* 纸背暗一点 */
+  background-position: center;
+  transform: rotateY(180deg);
+}
+
+/* 竖着折：以左边为轴，往左翻过去 */
+.flap-v { transform-origin: left center; }
+.flap-v .back { transform: rotateY(180deg); }
+.flap-v.folded { transform: rotateY(-179deg); }
+/* 横着折：以上边为轴，往上翻过去 */
+.flap-h { transform-origin: center top; }
+.flap-h .back { transform: rotateX(180deg); }
+.flap-h.folded { transform: rotateX(179deg); }
+
+/* 还没翻开时，正面是空白的纸 */
+.piece .slot { transition: opacity .2s ease; }
+.piece.blank .slot { opacity: 0; }
+
+/* 折痕：一边暗、一边亮的细线 */
+.crease { position: absolute; pointer-events: none; }
+.crease.right  { top: 0; bottom: 0; right: 0; width: 18px; background: linear-gradient(to left, rgba(0,0,0,.10), rgba(0,0,0,.03) 2px, transparent); }
+.crease.left   { top: 0; bottom: 0; left: 0;  width: 18px; background: linear-gradient(to right, rgba(255,255,255,.7), rgba(255,255,255,.2) 2px, transparent); }
+.crease.mid    { top: 0; bottom: 0; left: calc(50% - 18px); width: 36px;
+                 background: linear-gradient(to right, transparent, rgba(0,0,0,.03) 16px, rgba(0,0,0,.10) 18px, rgba(255,255,255,.7) 18px, rgba(255,255,255,.2) 20px, transparent); }
+.crease.bottom { left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(to top, rgba(0,0,0,.10), rgba(0,0,0,.03) 2px, transparent); }
+.crease.top    { left: 0; right: 0; top: 0;    height: 18px; background: linear-gradient(to bottom, rgba(255,255,255,.7), rgba(255,255,255,.2) 2px, transparent); }
+
+/* 纸上的一个词条：永远是半张纸宽，所以折的时候文字不会跳 */
+.slot { position: absolute; top: 0; width: 50vw; height: 100%; }
+.slot .in {
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 56px 48px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #2e2a27;
+  mix-blend-mode: multiply;
+}
+.slot h3 {
+  margin: 0 0 20px;
+  font: 11px "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(46, 42, 39, .6); font-weight: 400;
+}
+.slot p { margin: 0 0 12px; max-width: 32em; }
+.slot a { color: inherit; text-decoration: underline; text-decoration-thickness: .5px; text-underline-offset: 3px; cursor: pointer; }
+.slot .hand { width: min(100%, 640px); margin: 6px 0 16px; }
+
+/* 左上角回到首页 */
+.home {
+  position: fixed; top: 18px; left: 20px; z-index: 10;
+  font: 13px "IBM Plex Mono", ui-monospace, monospace;
+  color: #2e2a27; text-decoration: none;
+}
+.missing { color: #ddd; position: absolute; top: 45%; width: 100%; text-align: center; font-family: ui-monospace, monospace; }

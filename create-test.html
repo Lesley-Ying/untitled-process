@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>am test</title>
+<style>
+  body { margin: 0; background: #000000; padding: 60px 0; }
+  .item { width: min(90vw, 900px); margin: 0 auto 80px; }
+  .item p { font: 12px monospace; color: #999; margin: 0 0 10px; }
+  .hand { width: 100%; }
+</style>
+</head>
+<body>
+
+<div class="item"><p>14</p><div class="hand" data-hand="assets/hand/i-14"></div></div>
+<div class="item"><p>16</p><div class="hand" data-hand="assets/hand/i-16"></div></div>
+<div class="item"><p>28</p><div class="hand" data-hand="assets/hand/i-28"></div></div>
+<div class="item"><p>29</p><div class="hand" data-hand="assets/hand/i-29"></div></div>
+
+<script src="js/handwriting.js"></script>
+<script>
+  // 四个从上到下一个接一个写；想同时写，把下面这段换成：
+   document.querySelectorAll('.hand').forEach(h => HandWriting.play(h, { speed: 24 }));
+//   (async () => {
+//     for (const h of document.querySelectorAll('.hand')) {
+//       h.scrollIntoView({ behavior: 'smooth', block: 'center' });
+//       await HandWriting.play(h, { speed: 24 });
+//     }
+//   })();
+</script>
+</body>
+</html>

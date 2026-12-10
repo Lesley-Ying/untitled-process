@@ -1,0 +1,68 @@
+/* ---------- an art piece：三段视频并排 ---------- */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+
+.row {
+  position: fixed; inset: 0 0 7vh 0;
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.2vw;                                     /* 视频之间的距离 */
+  padding: 0 3vw; box-sizing: border-box;
+}
+.col { display: flex; flex-direction: column; align-items: center; gap: 1.2vh; }
+.row figure {
+  position: relative; margin: 0; overflow: hidden;
+  height: 80vh; max-width: 30vw; aspect-ratio: 9 / 16;   /* 视频载入后会换成视频自己的比例 */
+}
+.row video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; cursor: pointer; display: block; }
+.row .veil { position: absolute; left: 0; width: 100%; pointer-events: none; }   /* 字幕上的模糊条 */
+
+/* 每段视频下面的暂停 / 播放小图标：只是样子，点不了；鼠标移上去就消失 */
+.pp {
+  background: none; border: 0; padding: 6px 10px; cursor: none; line-height: 0;
+  color: #8a8580;                                  /* ← 图标颜色 */
+}
+.pp svg { width: 10px; height: 12px; fill: currentColor; }   /* ← 图标大小（宽、高） */
+
+/* 底部中间的模糊小按钮（没有字）：一块虚掉的小长条 */
+.sub {
+  position: fixed; left: 50%; bottom: 3.4vh; transform: translateX(-50%);
+  width: 64px; height: 42px; padding: 0; border: 0; background: none; cursor: pointer;
+}
+.sub::before {
+  content: ""; position: absolute; inset: 7px 6px;
+  background: #8a8580; border-radius: 4px;
+  filter: blur(3px); opacity: .45; transition: opacity .3s, filter .3s, background .3s;
+}
+.sub:hover::before { opacity: .75; }
+.sub.on::before { background: #e6e1d8; opacity: .9; filter: blur(4px); }
+
+.replay {                                          /* 三段都放完以后才出现：手写的 replay */
+  position: fixed; left: calc(50% + 52px); bottom: calc(3.4vh + 4px);   /* ← 在遮字幕按钮的右边；想挪就改这两个数 */
+  background: none; border: 0; padding: 6px 10px; cursor: pointer; line-height: 0;
+  opacity: 0; pointer-events: none; transition: opacity .4s, filter .3s;
+}
+.replay .hand { display: block; }
+.replay.on { opacity: .85; pointer-events: auto; }
+.replay.on:hover { opacity: 1; filter: brightness(1.25); }
+
+.gate {                                           /* 一进来：全黑，后面什么都看不到 */
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  background: #000;
+  cursor: pointer; transition: opacity .9s ease;
+}
+.gate.off { opacity: 0; pointer-events: none; }
+.gate-box {                                        /* 中间的小弹窗：和遮字幕的按钮一样，一块虚掉的灰色 */
+  position: relative; padding: 14px 26px;          /* ← 手写四周留多少空（上下、左右） */
+}
+.gate-box .hand { display: block; }
+.gate-box::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: #8a8580; border-radius: 4px;
+  filter: blur(3px); opacity: .45; transition: opacity .3s;   /* ← 和 .sub::before 一样 */
+}
+.gate:hover .gate-box::before { opacity: .75; }
+
+.home {
+  position: fixed; top: 18px; left: 20px; z-index: 10;
+  font: 13px ui-monospace, monospace; color: #8a8580; text-decoration: none;
+}

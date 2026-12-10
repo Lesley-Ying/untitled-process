@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>am — untitled (process)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/am.css">
+</head>
+<body>
+<a class="home" href="index.html">←</a>
+<main id="desk"></main>
+
+<!-- am 这一部分的手写 entry，按顺序：一张纸出现在随机的位置 → 写 → 被风吹走 → 下一张
+     data-hand 写 assets/hand/ 里的文件名，不写后缀
+     想单独调某一张纸的大小：加 data-size="0.5"（纸的宽度占屏幕宽度的多少） -->
+<template data-am>
+  <div class="hand" data-hand="assets/hand/i-09"></div>
+  <div class="print-text">
+    Yesterday, a young guy stopped me on the street and said, “Entschuldigung, ich habe eine Frage.”
+Then he continued speaking, but all I understood was that he had a question.
+I had no idea what his question actually was.
+After he finished speaking, he saw the confused look on my face and casually added, “So you don’t speak German.”
+I didn’t know how to respond, either.
+I only speak a little German. Enough to understand that you have a question, but not enough to understand what your question is, let alone answer it.
+  </div>
+</template>
+<template data-am>
+  <div class="hand" data-hand="assets/hand/i-13"></div>
+  <div class="print-text">
+  <!-- 把 i-13 的文字打在这里，每一段放在一个 <p>……</p> 里，划掉的字用 <s>……</s> -->
+   Actually, I’m not someone who enjoys traveling. I feel like I’m not particularly aware of the city I’m living in.
+This project is supposed to explore my relationship with Berlin. I guess that’s fair. After all, where am I right now? 
+Then I started thinking about why I came here in the first place.
+I was originally supposed to go to New York for study away with most of my friends.
+Then, around the middle of last semester, I felt an overwhelming amount of pain. I felt like the art I was making wasn’t making me happy. (Although, as it turned out, that semester was actually a very fulfilling one.)
+I think I just wanted to go somewhere where I wouldn’t have to make so many projects, somewhere with fewer people and a slower pace of life.
+My uncle and his family immigrated to Germany, and my mother studied here before.
+So I thought, why not Berlin?
+Now, with only a month left before I leave, I look back and feel that Berlin has fulfilled what I initially asked of it quite well.
+Even though being exposed to a new country and a new culture has stimulated my senses in all kinds of ways, I feel like my senses have also had more room to breathe here than they did in Shanghai.
+I think I’ve gained a little weight in Berlin. Maybe it’s because my brain has been working less.
+I guess.
+  </div>
+</template>
+<template data-am>
+  <div class="hand" data-hand="assets/hand/i-25"></div>
+  <div class="print-text">
+    I only have a vague sense of this, in the past, I always seemed to look toward a much larger space when I should have been paying attention to a particular person.
+And when I should have been paying attention to a much larger space, I would hold on desperately to a particular person.
+Either way, my senses were amplified in a negative way.
+ 
+  </div>
+</template>
+<template data-am>
+  <div class="hand" data-hand="assets/hand/i-27"></div>
+  <div class="print-text">
+  <!-- 把 i-27 的文字打在这里，每一段放在一个 <p>……</p> 里，划掉的字用 <s>……</s> -->
+   As I write this, I feel full of gratitude.
+It’s as though so many scattered thoughts have finally found somewhere to live.
+But I also feel sad. I don’t know who gave all of this to me.
+Was it Berlin?
+I really can’t say which particular thing it was.
+But I feel so grateful.
+It gets dark so early here.
+But when we were taking the U-Bahn back, I suddenly thought that when I return to Shanghai and take the subway there, I will definitely remember a gust of wind.
+  </div>
+</template>
+
+<script src="js/handwriting.js"></script>
+<script src="js/print.js"></script>
+<script src="js/am.js"></script>
+</body>
+</html>

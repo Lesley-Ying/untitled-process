@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>untitled (process)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <span class="mono">untitled (process)</span>
+    <span class="mono">click any writing to skip</span>
+  </header>
+
+  <!-- 每一条 entry：一个 .hand，data-hand 指向 assets/hand/ 里的名字（不带扩展名） -->
+  <article class="entry">
+    <p class="mono date">entry 00 · test</p>
+    <div class="hand" data-hand="assets/hand/test"></div>
+  </article>
+
+  <article class="entry">
+    <p class="mono date">entry 00b · test, highlighted</p>
+    <div class="hand" data-hand="assets/hand/test-highlight"></div>
+  </article>
+
+  <footer class="mono">
+    <button id="replay">↻ replay all</button>
+  </footer>
+</main>
+
+<script src="js/handwriting.js"></script>
+<script>
+  HandWriting.auto('.hand');
+  document.getElementById('replay').onclick = () =>
+    document.querySelectorAll('.hand').forEach(el => HandWriting.play(el));
+</script>
+</body>
+</html>

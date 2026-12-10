@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>to create — untitled (process)</title>
+<link rel="stylesheet" href="css/create.css">
+</head>
+<body>
+<a class="home" href="index.html">←</a>
+
+<!-- 两张图片：一张贴着左边，一张贴着右边，往下滑的时候不动 -->
+<img class="side left"  src="assets/create/web1.JPG" alt="">
+<img class="side right" src="assets/create/web2.JPG" alt="">
+
+<!-- 中间：词条一个接一个，往下滑着看。字直接写在黑色上（几乎看不见），滑到哪个就写哪个
+     data-hand 写 assets/hand/ 里的文件名，不写后缀；想换顺序、加词条就改这里 -->
+<main class="col">
+  <section class="entry"><div class="hand" data-hand="assets/hand/i-14"></div></section>
+  <section class="entry"><div class="hand" data-hand="assets/hand/i-16"></div></section>
+  <section class="entry"><div class="hand" data-hand="assets/hand/i-28"></div></section>
+  <!-- 29：鼠标移上去，出现视频 + 一句话；点那句话去 I（15 在那里）
+       data-video：视频；data-href：点了去哪里；data-text：旁边那句话（先是占位，之后自己改） -->
+  <section class="entry" data-video="assets/link/link15.mp4" data-href="i.html"
+           data-text="I have found you a relevant entry ^^ →"><div class="hand" data-hand="assets/hand/i-29"></div></section>
+</main>
+
+<script src="js/handwriting.js"></script>
+<script src="js/create.js"></script>
+</body>
+</html>

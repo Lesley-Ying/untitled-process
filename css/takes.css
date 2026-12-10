@@ -1,0 +1,40 @@
+/* ---------- what it takes：从虚拟的纸到真实的纸 ---------- */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#stage { position: fixed; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+#stage .scene { position: absolute; inset: 0; width: 1280px; height: 720px; opacity: 0; display: block; }
+
+/* 虚拟的纸：按真纸的四个角透视变形 */
+#stage .vpaper { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: 0; overflow: hidden; z-index: 3; }
+#stage .vpaper .tex { position: absolute; inset: 0; background: #e8e2e2; }   /* ← 虚拟的纸：纯白，没有纹理（想要纹理就改成 #f4f2ec url("../assets/paper-flat.jpg") center / cover） */
+#stage .vpaper .hand { position: absolute; }
+
+/* 印刷体：在旁边的空白处，黑底上的浅色字 */
+#stage .print {
+  position: absolute; z-index: 4; opacity: 0; display: flex; align-items: center; pointer-events: none;
+  font-family: "Times New Roman", Times, serif; line-height: 1.4; white-space: pre-line;
+}
+
+.home {
+  position: fixed; top: 18px; left: 20px; z-index: 10;
+  font: 13px ui-monospace, monospace; color: #8a8580; text-decoration: none;
+}
+/* ---------- 速度条：右边一根细细的竖线，上面是倍速 ---------- */
+.speed {
+  position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 20;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font: 11px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .04em;
+  color: #fff; mix-blend-mode: difference;       /* 在黑色桌面和白纸上都看得见 */
+  user-select: none;
+}
+.speed .track {
+  position: relative; width: 22px; height: 160px; cursor: ns-resize; touch-action: none;
+}
+.speed .track::before {                            /* 竖线 */
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.35);
+}
+.speed .fill { position: absolute; left: calc(50% - .5px); bottom: 0; width: 1px; background: #fff; }
+.speed .knob {
+  position: absolute; left: 50%; width: 9px; height: 9px; margin: 0 0 -4.5px -4.5px;
+  border-radius: 50%; background: #fff;
+}
+.speed .hint { opacity: .45; font-size: 9px; writing-mode: vertical-rl; }

@@ -1,0 +1,71 @@
+/* ---------- 背景：先是纯白，写完 something 后慢慢变成白纸照片 ---------- */
+html { background: #fff; }
+body { background: transparent; }          /* 覆盖 style.css 里的纸张背景，改由下面这一层来显示 */
+.paper-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #fff url("../assets/hand/bgbg.jpg") center / cover no-repeat;   /* ← 你的白纸照片 */
+  opacity: 0;
+  transition: opacity 5.5s ease;           /* 白纸显现要多久 */
+}
+html.paper-on .paper-layer { opacity: 1; }
+
+/* 纸的光影层：叠在最上面（不挡点击），折痕的阴影会落到字上 */
+.paper-light {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: url("../assets/hand/whitepaperh.jpg") center / cover no-repeat;   /* ← 和上面同一张纸 */
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 5.5s ease;
+}
+html.paper-on .paper-light { opacity: 0.5; }   /* 光影有多重：0 = 没有，1 = 很重 */
+
+/* 首页那句话 */
+.cover {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cover-sentence {
+  position: relative;                 /* 手写的划线和 something 以它为参照摆放 */
+  margin: 0;
+  padding-top: 1em;
+  font-family: "Times New Roman", Times, serif;   /* 最普通的网页字体 */
+  font-size: clamp(19px, 2.6vw, 32px);
+  line-height: 2.4;                   /* 行距大一点：换行时上方也有地方写 something */
+  color: #2e2a27;                     /* 深墨色，不用纯黑 */
+  mix-blend-mode: multiply;           /* 文字的颜色跟着纸的明暗走 */
+  
+}
+
+/* 每个词都可以点，但看起来就是普通的字 */
+.cover-sentence .w {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  
+}
+
+/* 墨迹质感只加在印刷字上 */
+.cover-text { filter: url(#ink); }
+
+.cover-sentence .w:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* 被划掉的那几个词永远在同一行，划线才能准确压在上面 */
+#struck { white-space: nowrap; }
+
+/* 手写层：叠在文字上面，和纸“融”在一起 */
+.cover-hand {
+  position: absolute;
+  mix-blend-mode: multiply;
+  pointer-events: none;               /* 不挡住下面的词，划掉的词照样能点 */
+}

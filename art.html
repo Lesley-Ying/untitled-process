@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>an art piece — untitled (process)</title>
+<link rel="stylesheet" href="css/art.css">
+</head>
+<body>
+<a class="home" href="index.html">←</a>
+
+<!-- 三段视频并排，自己按顺序开始播放（每段什么时候开始，在 js/art.js 的 CONFIG 里改） -->
+<main class="row">
+  <div class="col"><figure><video src="assets/art/17.mp4" playsinline preload="auto"></video><div class="veil"></div></figure><button class="pp" type="button">pause</button></div>
+  <div class="col"><figure><video src="assets/art/18.mp4" playsinline preload="auto"></video><div class="veil"></div></figure><button class="pp" type="button">pause</button></div>
+  <div class="col"><figure><video src="assets/art/19.mp4" playsinline preload="auto"></video><div class="veil"></div></figure><button class="pp" type="button">pause</button></div>
+</main>
+
+<!-- 底部中间的模糊小按钮：开 / 关字幕上的模糊条 -->
+<button class="sub" type="button" aria-label="blur"></button>
+<!-- 三段都放完以后才出现：从头再放一遍 -->
+<button class="replay" type="button" aria-label="replay"><div class="hand" data-hand="assets/hand/replay"></div></button>
+<!-- 一进来：全黑，中间一个小弹窗，里面手写 sound included；点一下就有声音、视频开始 -->
+<div class="gate"><div class="gate-box"><div class="hand" data-hand="assets/hand/soundplay"></div></div></div>
+
+<script src="js/handwriting.js"></script>
+<script src="js/art.js"></script>
+</body>
+</html>

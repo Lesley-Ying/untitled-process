@@ -1,0 +1,51 @@
+/* ---------- to create：纯黑，左右两张图贴边，中间的字往下滑 ---------- */
+html, body { margin: 0; }
+body { background: #000; }   /* 背景颜色由 js 慢慢变白、变黑（会铺满整个页面） */
+
+.side {                                            /* 两张图：贴着左右两边，上下撑满，宽度在 js 的 CONFIG.side 里定，放不下的部分裁掉 */
+  position: fixed; top: 0; height: 100vh; width: var(--side, 30vw); object-fit: cover; display: block; z-index: 1;
+}
+.side.left  { left: 0; }
+.side.right { right: 0; }
+
+.col {                                             /* 中间那一栏（左右的位置由 js 按图片的宽度定） */
+  position: absolute; top: 0; left: 30vw; right: 30vw;
+}
+.entry {                                           /* 每个词条占一屏，字在正中间 */
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 12vh 0; box-sizing: border-box;
+}
+.entry .hand { display: block; }
+
+/* 29 的连接：鼠标移到 29 上，先画一个手写箭头，再在旁边（盖在图上）出现视频和一句话（点了去 I）
+   整块从中间那栏一直铺到屏幕边上，这样鼠标从字移到视频的路上不会断开 */
+.link-pop {
+  position: fixed; z-index: 5; top: 50%; transform: translateY(-50%);
+  width: calc(var(--side, 30vw) + 10vw);           /* 箭头从中间那栏里 10vw 的地方开始 */
+  display: flex; align-items: center; pointer-events: none;
+}
+.link-pop.right { right: 0; flex-direction: row; }
+.link-pop.left  { left: 0;  flex-direction: row-reverse; }
+.entry.linked .link-pop { pointer-events: auto; }
+
+.link-pop .arrow { flex: 1; mix-blend-mode: difference; opacity: 0; transition: opacity .2s; }   /* 你画的箭头（浅色 + difference：黑底白底都看得见） */
+.link-pop .arrow .hand { display: block; width: 100%; }
+.entry.linked .link-pop .arrow { opacity: 1; }
+.link-pop.left .arrow { transform: scaleX(-1); }
+
+.link-pop .clip {
+  width: var(--link-w, 22vw); margin: 0 2.5vw;      /* ← 视频有多宽在 js 的 CONFIG.linkWidth 里改 */
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  opacity: 0; transition: opacity var(--video-ms) ease;
+}
+.entry.show .link-pop .clip { opacity: 1; }
+.link-pop video { width: 100%; display: block; }
+.link-pop a {
+  font: 12px ui-monospace, monospace; letter-spacing: .06em; color: #cfcac2; text-decoration: none;
+}
+.link-pop a:hover { color: #fff; }
+
+.home {
+  position: fixed; top: 18px; left: 20px; z-index: 10;
+  font: 13px ui-monospace, monospace; color: #8a8580; text-decoration: none; mix-blend-mode: difference;
+}

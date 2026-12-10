@@ -1,0 +1,24 @@
+/* ---------- always：正方形照片的矩阵，到处闪现，change 在正中间一直闪 ---------- */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+
+.grid {
+  position: fixed; inset: 0; margin: auto;
+  /* 格子是正方形：整个矩阵的高度 = --size，宽度按列数算 */
+  --cell: calc((var(--size) - (var(--rows) - 1) * var(--gap)) / var(--rows));
+  width: calc(var(--cols) * var(--cell) + (var(--cols) - 1) * var(--gap));
+  height: var(--size);
+  display: grid; gap: var(--gap);
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-template-rows: repeat(var(--rows), var(--cell));
+}
+.cell { position: relative; overflow: hidden; }
+.cell img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  visibility: hidden;                              /* 闪现：一下子出现、一下子消失，没有淡入淡出 */
+}
+.cell.on img { visibility: visible; }
+
+.home {
+  position: fixed; top: 18px; left: 20px; z-index: 10;
+  font: 13px ui-monospace, monospace; color: #8a8580; text-decoration: none;
+}

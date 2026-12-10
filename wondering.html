@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wondering — untitled (process)</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/wondering.css">
+</head>
+<body>
+<a class="home" href="index.html">←</a>
+<main id="desk"></main>
+
+<!-- wondering 的手写 entry，按顺序：
+     整张纸上写 1 个 → 折、展开 → 2 个 → 再折、展开 → 剩下的 → 折到一半卡住 → 最后一句（data-last）
+     data-hand 写 assets/hand/ 里的文件名，不写后缀 -->
+<template data-w><div class="hand" data-hand="assets/hand/i-02"></div></template>
+<template data-w><div class="hand" data-hand="assets/hand/i-03"></div></template>
+<template data-w><div class="hand" data-hand="assets/hand/i-04"></div></template>
+<template data-w><div class="hand" data-hand="assets/hand/i-11"></div></template>
+<template data-w><div class="hand" data-hand="assets/hand/i-21"></div></template>
+<!-- 最后一句：纸卡住、不动了以后，在看得清的地方出现 -->
+<template data-last><div class="hand" data-hand="assets/hand/i-30"></div></template>
+
+<script src="js/handwriting.js"></script>
+<script src="js/wondering.js"></script>
+</body>
+</html>
