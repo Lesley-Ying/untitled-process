@@ -41,7 +41,7 @@
       { folds: 4, ms: 1200, fps: 6,  hitch: 0.03,  stop: 1 },      // 8 → 16 格：很卡了
       { folds: 5, ms: 4000, fps: 3,  hitch: 0.08,  stop: 0.35 },   // 最后：第一下就折不动了，停在这里
     ],
-    human: 8, rate: 3, minRate: 1, maxRate: 20,         // 写字速度、速度条（和其他页面一样）
+    human: 8, rate: 18, minRate: 1, maxRate: 20,         // 写字速度、速度条（和其他页面一样）
   };
   const desk = document.getElementById('desk');
   const entries = [...document.querySelectorAll('template[data-w]')];
@@ -279,6 +279,7 @@
   track.addEventListener('pointerdown', e => { track.setPointerCapture(e.pointerId); drag(e); track.onpointermove = drag; });
   track.addEventListener('pointerup', () => { track.onpointermove = null; });
   setRate(CONFIG.rate);
+  bar.remove();                                       // wondering 不能自己调速度：拿掉速度条
 
   // ---------- 开始 ----------
   (async () => {
@@ -305,7 +306,7 @@
       Object.assign(hand.style, { position: 'absolute', left: pad + 'px', top: pad + 'px', width: hw + 'px' });
       note.appendChild(hand);
       // 字写完 → 换回普通的墨，荧光笔从左往右划过去（不等纸卡住）；扫描里原来画的荧光笔照常出现
-      await HandWriting.play(hand, { speed: CONFIG.human / (HandWriting.rate || 1),
+      await HandWriting.play(hand, { speed: CONFIG.human,
         onInk: () => setTimeout(() => note.classList.add('on'), 700) });
     }
     // 卡住以后：纸上的字退淡

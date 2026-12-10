@@ -17,7 +17,8 @@
   if (bar) {                                        // 去掉字，线不能拖
     bar.querySelectorAll('.hint').forEach(e => e.remove());   // 竖线下面那行小字去掉，上面的倍速留着
     const track = bar.querySelector('.track');
-    if (track) { track.style.pointerEvents = 'none'; track.style.cursor = 'default'; }
+    if (track) track.style.pointerEvents = 'none';
+    bar.style.cursor = 'pointer';                   // 鼠标移到竖线这里变成小手（提示：按住可以加速）
   }
   const knob = bar && bar.querySelector('.knob'), fill = bar && bar.querySelector('.fill');
   const show = r => {                               // 线上的点跟着速度走
